@@ -54,6 +54,9 @@ std::string lireTexte(std::string_view invite) {
 }
 
 int lireEntier(std::string_view invite, int min, int max) {
+    if (min > max) {
+        throw std::invalid_argument("lireEntier(): limites invalides");
+    }
     while (true) {
         const auto [valide, valeur] = versEntier(lireLigne(invite));
         if (!valide) {
@@ -78,6 +81,17 @@ double lireNote(std::string_view invite) {
         } else {
             return note;
         }
+    }
+}
+
+std::string lireTexteNonVide(std::string_view invite)
+{
+    while (true) {
+        std::string ligne = lireLigne(invite);
+        if (ligne.find_first_not_of(" \t\r\n\f\v") != std::string::npos) {
+            return ligne;
+        }
+        std::cout << "Ce champ est obligatoire.\n";
     }
 }
 

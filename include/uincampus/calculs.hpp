@@ -1,5 +1,6 @@
 #pragma once
 #include "uincampus/regles.hpp"
+#include <cstddef>
 #include <span>
 
 namespace uin {
